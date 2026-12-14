@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Баасанжав Тамирын SWE334 Интернэт програмчлалын аялал ба кофе хандивын хуудас" />
+  <title>Миний интернэт програмчлалын аялал · Тамир</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Үндсэн цэс">
+      <span class="logo">Тамир<span class="logo-dot">.</span>dev</span>
+      <ul class="nav-links">
+        <li><a href="#journey">Аялал</a></li>
+        <li><a href="#bug">Алдаа</a></li>
+        <li><a href="#next">Дараагийн алхам</a></li>
+        <li><a href="#coffee" class="nav-cta">☕ Кофе</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 01 Нүүр хэсэг -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="avatar" src="avatar.svg" alt="Компьютерын ард код бичиж буй Тамирын хүүхэлдэйн дүрс" width="160" height="160" />
+      <div class="hero-text">
+        <p class="eyebrow">SWE334 · Интернэт програмчлал · СЭЗИС</p>
+        <h1 id="hero-title">Сайн уу, би <span class="accent">Баасанжав Тамир</span> 👋</h1>
+        <p class="lead">
+          Энэ хичээл надад хоосон HTML файлаас эхлээд интернэтэд ажилладаг,
+          өгөгдлийн сантай бүтэн вэб апп гаргах хүртэлх замыг өөрийн гараар туулж үзэх боломж өгсөн.
+        </p>
+        <div class="hero-stats" aria-label="Хичээлийн явц">
+          <div class="stat"><strong>14</strong><span>шат</span></div>
+          <div class="stat"><strong>8</strong><span>онцолсон шат</span></div>
+          <div class="stat"><strong>1</strong><span>гол алдааны түүх</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Миний аялал -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="section-head">
+        <p class="eyebrow">02</p>
+        <h2 id="journey-title">Миний аялал</h2>
+        <p class="section-sub">14 шатнаас надад хамгийн их нөлөөлсөн 8-ыг нь сонгож, сурсан зүйлээ өөрийн үгээр бичлээ.</p>
+      </div>
+      <!-- Картууд script.js доторх массиваас forEach-ээр үүснэ -->
+      <ol class="timeline" id="journey-list"></ol>
+    </section>
+
+    <!-- 03 Хамгийн их гацсан алдаа -->
+    <section class="section" id="bug" aria-labelledby="bug-title">
+      <div class="section-head">
+        <p class="eyebrow">03</p>
+        <h2 id="bug-title">Хамгийн их гацсан алдаа</h2>
+        <p class="section-sub">Localhost дээр бүх зүйл ажиллаад, Vercel дээр гарангуут өгөгдөл огт ирэхгүй болсон тухай.</p>
+      </div>
+
+      <div class="bug-grid">
+        <article class="bug-card bug-symptom">
+          <h3>🩺 Шинж тэмдэг</h3>
+          <p>
+            Steppe Horse аяллын сайтаа Vercel дээр байршуулсны дараа аяллын жагсаалт хоосон гарч ирсэн.
+            Компьютер дээрээ <code>npm run dev</code> хийхэд бүх аялал харагддаг байсан болохоор эхэндээ юу болоод байгааг ойлгосонгүй.
+          </p>
+        </article>
+
+        <article class="bug-card bug-layer">
+          <h3>🧱 Аль давхаргад байсан бэ?</h3>
+          <p>
+            Код биш, <strong>тохиргооны давхарга</strong> буюу Deploy шатанд байсан. React кодоо Supabase руу
+            холбож буй URL болон key нь Vercel-ийн орчны хувьсагчид огт ороогүй байсан тул
+            <code>import.meta.env.VITE_SUPABASE_URL</code> нь <code>undefined</code> болж байжээ.
+          </p>
+        </article>
+      </div>
+
+      <h3 class="steps-title">Яаж олж зассан бэ? — "Ажиллахгүй байвал" 4 алхам</h3>
+      <ol class="fix-steps">
+        <li>
+          <span class="step-no" aria-hidden="true">1</span>
+          <div><strong>Алдааг давтаж, яг юу болж байгааг тодорхойлох.</strong>
+          Localhost дээр ажилладаг, production дээр ажилладаггүй гэдгийг баталлаа. Тэгэхээр асуудал код биш, орчинд байна гэж таамагласан.</div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">2</span>
+          <div><strong>Console ба Network-ийг шалгах.</strong>
+          DevTools-ийн Console дээр <code>supabaseUrl is required</code> гэсэн улаан алдаа, Network дээр Supabase руу явсан хүсэлт огт байхгүйг харлаа.</div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">3</span>
+          <div><strong>Аль давхарга гэдгийг тогтоох.</strong>
+          Frontend → API → Өгөгдлийн сан гэж дарааллаар нь шалгахад хүсэлт frontend-ээс гарахгүй байсан. <code>.env</code> файл маань <code>.gitignore</code>-д байсан тул GitHub, Vercel хоёрт очоогүй гэдгийг ойлгосон.</div>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">4</span>
+          <div><strong>Засаад дахин шалгах.</strong>
+          Vercel → Settings → Environment Variables хэсэгт <code>VITE_</code> угтвартай хоёр хувьсагчаа нэмж, Redeploy хийлээ. Жагсаалт гарч ирээд, Console цэвэр болсон. Одоо шинэ төсөл бүр дээр эхлээд env-ээ шалгадаг болсон.</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 04 Дараагийн алхам -->
+    <section class="section" id="next" aria-labelledby="next-title">
+      <div class="section-head">
+        <p class="eyebrow">04</p>
+        <h2 id="next-title">Дараагийн алхам</h2>
+        <p class="section-sub">Хичээл дууссан ч сурах зүйл дуусахгүй. Ойрын хугацаанд хийх 3 зүйл:</p>
+      </div>
+      <div class="next-grid">
+        <article class="next-card">
+          <span class="next-icon" aria-hidden="true">🔌</span>
+          <h3>API шатаа бүрэн дуусгах</h3>
+          <p>5/6 дээр зогсоод байгаа шатаа дуусгана. Async/await, алдааны боловсруулалт, loading төлөвийг жинхэнэ нээлттэй API дээр дахин дадлагажуулна.</p>
+        </article>
+        <article class="next-card">
+          <span class="next-icon" aria-hidden="true">💳</span>
+          <h3>QPay-тэй бодит төлбөр</h3>
+          <p>Steppe Horse сайтдаа QPay төлбөрийг бүрэн холбож, захиалга төлөгдсөнийг Supabase-д автоматаар тэмдэглэдэг болгоно.</p>
+        </article>
+        <article class="next-card">
+          <span class="next-icon" aria-hidden="true">⚡</span>
+          <h3>Next.js + TypeScript</h3>
+          <p>React-ийн дараагийн шат болох Next.js-ийг сурч, дипломын ажлынхаа тоног төхөөрөмжийн засвар үйлчилгээний системийг TypeScript-ээр бичнэ.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 Надад кофе аваад өгөөч -->
+    <section class="section coffee" id="coffee" aria-labelledby="coffee-title">
+      <div class="section-head">
+        <p class="eyebrow">05</p>
+        <h2 id="coffee-title">Надад кофе аваад өгөөч ☕</h2>
+        <p class="section-sub">Энэ хуудас танд таалагдсан бол кофе "авч өгөөд", нэр мессежээ үлдээгээрэй.</p>
+      </div>
+
+      <div class="coffee-grid">
+        <form class="coffee-form" id="coffee-form" novalidate>
+          <fieldset class="sizes">
+            <legend>Хэдэн кофе вэ?</legend>
+            <div class="size-buttons" id="size-buttons">
+              <button type="button" class="size-btn active" data-cups="1" aria-pressed="true">
+                <span class="cups" aria-hidden="true">☕</span><span>1 кофе</span><small>5,000₮</small>
+              </button>
+              <button type="button" class="size-btn" data-cups="2" aria-pressed="false">
+                <span class="cups" aria-hidden="true">☕☕</span><span>2 кофе</span><small>10,000₮</small>
+              </button>
+              <button type="button" class="size-btn" data-cups="4" aria-pressed="false">
+                <span class="cups" aria-hidden="true">☕☕☕☕</span><span>4 кофе</span><small>20,000₮</small>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="donor-name">Таны нэр <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="donor-name" name="name" maxlength="40" autocomplete="name" placeholder="Жишээ нь: Болд" required aria-describedby="name-error" />
+            <p class="field-error" id="name-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="donor-message">Мессеж</label>
+            <textarea id="donor-message" name="message" rows="3" maxlength="200" placeholder="Амжилт хүсье! 🚀"></textarea>
+          </div>
+
+          <button type="submit" class="donate-btn" id="donate-btn">Хандивлах · <span id="donate-amount">5,000₮</span></button>
+          <p class="thanks" id="thanks" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="board" aria-labelledby="board-title">
+          <div class="total" id="total" aria-live="polite">☕ 0 кофе · 0₮</div>
+          <h3 id="board-title">Дэмжигчдийн самбар</h3>
+          <ul class="supporters" id="supporters"></ul>
+          <p class="empty" id="empty">Одоохондоо хандив алга. Анхны дэмжигч нь та болоорой!</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Баасанжав Тамир · МСМ 4-р курс, 419 анги · СЭЗИС</p>
+    <p class="footer-links">
+      <a href="https://github.com/tamir0325" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/tamir-baasanjav-5088a11b1" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
